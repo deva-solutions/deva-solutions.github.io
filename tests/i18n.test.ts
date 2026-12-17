@@ -33,3 +33,12 @@ describe('i18n dictionaries', () => {
     expect(path('it', 'contact')).toBe('/#contact');
   });
 });
+
+describe('security copy', () => {
+  it('limits the offline claim to on-site deployments', () => {
+    const it_auto = it_.security.points.find((p) => p.title === 'Autonomia operativa')!;
+    const en_auto = en.security.points.find((p) => p.title === 'Operational autonomy')!;
+    expect(it_auto.body).toMatch(/in sede/);
+    expect(en_auto.body).toMatch(/on-site/);
+  });
+});

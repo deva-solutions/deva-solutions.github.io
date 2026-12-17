@@ -90,7 +90,7 @@ export const it: Dict = {
     points: [
       { title: 'IA locale', body: 'Nelle configurazioni in sede il modello gira sulle vostre macchine, senza accesso alla rete.' },
       { title: 'Supervisione umana', body: 'Ogni dato incerto passa dall’operatore: il software propone, la persona decide.' },
-      { title: 'Autonomia operativa', body: 'Nessun servizio esterno da cui dipendere: il controllo funziona anche offline.' },
+      { title: 'Autonomia operativa', body: 'Nelle configurazioni in sede nessun servizio esterno da cui dipendere: il controllo funziona anche offline.' },
       { title: 'Regole trasparenti', body: 'Le regole di validazione sono visibili e si configurano per ogni ufficio.' },
     ],
     standardsLabel: 'Progettato secondo',

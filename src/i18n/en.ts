@@ -90,7 +90,7 @@ export const en: Dict = {
     points: [
       { title: 'Local AI', body: 'In on-site deployments the model runs on your machines, with no network access.' },
       { title: 'Human oversight', body: 'Every uncertain value goes through the operator: the software suggests, the person decides.' },
-      { title: 'Operational autonomy', body: 'No external service to depend on: checks keep working offline.' },
+      { title: 'Operational autonomy', body: 'In on-site deployments there is no external service to depend on: checks keep working offline.' },
       { title: 'Transparent rules', body: 'Validation rules are visible and configured for each office.' },
     ],
     standardsLabel: 'Designed in line with',

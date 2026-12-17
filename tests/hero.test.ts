@@ -22,3 +22,13 @@ describe('hero', () => {
     expect(hero).toMatch(/<a[^>]*href="\/en\/#contact"[^>]*>[\s\S]*Request a pilot/);
   });
 });
+
+describe('hero metrics caption', () => {
+  it('labels the hero metrics as prototype results in visible text', () => {
+    const hero = pages.it.match(/<section[^>]*id="top"[\s\S]*?<\/section>/)![0];
+    const visible = hero.replace(/<[^>]+>/g, ' ');
+    expect(visible).toContain('Risultati del prototipo');
+    const heroEn = pages.en.match(/<section[^>]*id="top"[\s\S]*?<\/section>/)![0].replace(/<[^>]+>/g, ' ');
+    expect(heroEn).toContain('Prototype results');
+  });
+});

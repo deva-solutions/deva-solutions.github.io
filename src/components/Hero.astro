@@ -39,6 +39,7 @@ const curves = [
       <a class="btn btn-light" href={path(lang, 'contact')}>{t.hero.cta} <span class="arrow" aria-hidden="true">→</span></a>
     </div>
     <div class="panel">
+      <p class="mono caption">{t.hero.metricsLabel}</p>
       <MetricsPanel items={t.metrics} variant="glass" label={t.hero.metricsLabel} />
     </div>
   </div>
@@ -81,6 +82,7 @@ const curves = [
   .sub { margin-top: 28px; max-width: 540px; font-size: clamp(17px, 1.5vw, 19px); color: rgba(255, 255, 255, 0.82); }
   .btn { margin-top: 36px; }
   .panel { align-self: flex-end; width: min(100%, 640px); }
+  .caption { color: rgba(255, 255, 255, 0.7); margin-bottom: 10px; }
 
   @media (max-width: 720px) {
     .panel { align-self: stretch; }
