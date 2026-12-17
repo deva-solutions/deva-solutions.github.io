@@ -28,3 +28,7 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# Materiale interno, non pubblicare
+CLAUDE.md
+docs/
