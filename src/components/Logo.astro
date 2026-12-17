@@ -1,0 +1,19 @@
+---
+import { path, type Lang } from '../i18n';
+interface Props { lang: Lang; size?: 'md' | 'lg' }
+const { lang, size = 'md' } = Astro.props;
+---
+<a href={path(lang)} class:list={['logo', size]} aria-label="DEVA">DEVA</a>
+
+<style>
+  .logo {
+    font-family: var(--sans);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-decoration: none;
+    color: #fff;
+    line-height: 1;
+  }
+  .md { font-size: 19px; }
+  .lg { font-size: 28px; }
+</style>

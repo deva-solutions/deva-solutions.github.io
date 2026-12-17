@@ -1,0 +1,35 @@
+---
+import Logo from './Logo.astro';
+import { EMAIL, getDict, path, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+const other: Lang = lang === 'it' ? 'en' : 'it';
+const year = new Date().getFullYear();
+---
+<footer class="footer">
+  <div class="wrap inner">
+    <div class="brand">
+      <Logo lang={lang} />
+      <p class="tagline">{t.footer.tagline}</p>
+    </div>
+    <div class="meta">
+      <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
+      <a class="mono lang" href={path(other)} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
+      <p class="mono copy">© {year} DEVA · {t.footer.rights}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer { border-top: 1px solid var(--line); padding-block: 48px; }
+  .inner { display: flex; justify-content: space-between; gap: 32px; flex-wrap: wrap; }
+  .tagline { margin-top: 12px; color: var(--muted); font-size: 15px; }
+  .meta { display: grid; gap: 10px; justify-items: end; text-align: right; }
+  .email { color: #fff; text-decoration: none; border-bottom: 1px solid var(--tq-l); }
+  .lang { color: var(--muted); text-decoration: none; }
+  .lang:hover { color: #fff; }
+  .copy { color: var(--muted); }
+  @media (max-width: 640px) { .meta { justify-items: start; text-align: left; } }
+</style>

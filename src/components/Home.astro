@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { getDict, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+---
+<Base lang={lang}>
+  <a class="skip" href="#main">{lang === 'it' ? 'Vai al contenuto' : 'Skip to content'}</a>
+  <Nav lang={lang} />
+  <main id="main">
+    <section id="platform"></section>
+    <section id="configs"></section>
+    <section id="security"></section>
+    <section id="team"></section>
+    <section id="contact"></section>
+  </main>
+  <Footer lang={lang} />
+</Base>
