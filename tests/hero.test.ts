@@ -32,3 +32,10 @@ describe('hero metrics caption', () => {
     expect(heroEn).toContain('Prototype results');
   });
 });
+
+describe('hero background', () => {
+  it('has no decorative lines crossing the screen', () => {
+    const hero = pages.it.match(/<section[^>]*id="top"[\s\S]*?<\/section>/)![0];
+    expect(hero).not.toMatch(/<svg|<path/);
+  });
+});

@@ -5,29 +5,8 @@ import { getDict, path, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getDict(lang);
-// Curved strokes: [startY, ctrl1Y, ctrl2Y, endY, opacity]
-const curves = [
-  [440, 370, 500, 260, 0.5],
-  [470, 400, 520, 300, 1],
-  [500, 430, 540, 340, 0.7],
-  [530, 460, 560, 380, 0.5],
-  [560, 490, 590, 420, 0.35],
-  [590, 520, 620, 460, 0.25],
-];
 ---
 <section id="top" class="hero">
-  <svg class="lines" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
-    <g fill="none" stroke="#7dd3fc" stroke-width="1" vector-effect="non-scaling-stroke">
-      {curves.map(([a, b, c, d, o], i) => (
-        <path
-          class="curve"
-          style={`--d:${i}`}
-          opacity={o}
-          d={`M-50 ${a} C 300 ${b}, 650 ${c}, 1250 ${d}`}
-        />
-      ))}
-    </g>
-  </svg>
   <div class="wrap content">
     <div class="copy">
       <p class="mono eyebrow">{t.hero.eyebrow}</p>
@@ -53,12 +32,6 @@ const curves = [
     background: var(--hero-gradient);
     overflow: hidden;
     isolation: isolate;
-  }
-  .lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.35; z-index: -1; }
-  .curve { animation: drift 40s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -4s); }
-  @keyframes drift {
-    from { transform: translateY(-14px); }
-    to { transform: translateY(18px); }
   }
 
   .content {

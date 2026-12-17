@@ -16,6 +16,5 @@ describe('motion safety', () => {
     const block = css.match(/@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{([\s\S]*?\}\s*)\}/);
     expect(block).not.toBeNull();
     expect(block![1]).toContain('.reveal');
-    expect(block![1]).toMatch(/\.curve|\.lines/);
   });
 });
