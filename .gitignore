@@ -1,0 +1,6 @@
+tasks/
+.idea
+.vscode
+
+.DS_Store
+.superpowers/
