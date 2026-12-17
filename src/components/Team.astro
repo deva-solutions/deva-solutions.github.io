@@ -1,0 +1,39 @@
+---
+import Section from './Section.astro';
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang).team;
+---
+<Section id="team" index="07" kicker={t.kicker} title={t.title}>
+  <ul class="grid">
+    {t.members.map((m, i) => (
+      <li class="member reveal" style={`--i:${i}`}>
+        <span class="mono avatar" aria-hidden="true">{m.initials}</span>
+        <h3>{m.name}</h3>
+        <p class="mono role">{m.role}</p>
+        <p class="focus">{m.focus}</p>
+        {m.linkedin && (
+          <a class="li mono" href={m.linkedin} rel="noopener" target="_blank">LinkedIn ↗<span class="sr-only"> — {m.name}</span></a>
+        )}
+      </li>
+    ))}
+  </ul>
+</Section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+  .member { display: flex; flex-direction: column; gap: 10px; }
+  .avatar {
+    width: 72px; height: 72px; border-radius: 50%;
+    display: grid; place-items: center; font-size: 18px; color: #fff;
+    background: radial-gradient(circle at 30% 30%, var(--sea), var(--deep));
+    border: 1px solid var(--tq-l);
+    margin-bottom: 14px;
+  }
+  h3 { font-size: 24px; font-weight: 500; letter-spacing: -0.015em; }
+  .role { color: var(--tq-xl); line-height: 1.6; }
+  .focus { color: var(--muted); font-size: 15px; }
+  .li { color: #fff; text-decoration: none; margin-top: 6px; }
+  .li:hover { color: var(--tq-xl); }
+  @media (max-width: 860px) { .grid { grid-template-columns: 1fr; gap: 40px; } }
+</style>
