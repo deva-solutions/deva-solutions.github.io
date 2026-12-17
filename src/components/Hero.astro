@@ -1,0 +1,88 @@
+---
+import MetricsPanel from './MetricsPanel.astro';
+import { getDict, path, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang);
+// Curved strokes: [startY, ctrl1Y, ctrl2Y, endY, opacity]
+const curves = [
+  [440, 370, 500, 260, 0.5],
+  [470, 400, 520, 300, 1],
+  [500, 430, 540, 340, 0.7],
+  [530, 460, 560, 380, 0.5],
+  [560, 490, 590, 420, 0.35],
+  [590, 520, 620, 460, 0.25],
+];
+---
+<section id="top" class="hero">
+  <svg class="lines" viewBox="0 0 1200 700" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#7dd3fc" stroke-width="1" vector-effect="non-scaling-stroke">
+      {curves.map(([a, b, c, d, o], i) => (
+        <path
+          class="curve"
+          style={`--d:${i}`}
+          opacity={o}
+          d={`M-50 ${a} C 300 ${b}, 650 ${c}, 1250 ${d}`}
+        />
+      ))}
+    </g>
+  </svg>
+  <div class="wrap content">
+    <div class="copy">
+      <p class="mono eyebrow">{t.hero.eyebrow}</p>
+      <h1>
+        <span class="a">{t.hero.titleA}</span>
+        <span class="b">{t.hero.titleB}</span>
+      </h1>
+      <p class="sub">{t.hero.sub}</p>
+      <a class="btn btn-light" href={path(lang, 'contact')}>{t.hero.cta} <span class="arrow" aria-hidden="true">→</span></a>
+    </div>
+    <div class="panel">
+      <MetricsPanel items={t.metrics} variant="glass" label={t.hero.metricsLabel} />
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero {
+    position: relative;
+    min-height: 100svh;
+    display: flex;
+    background: var(--hero-gradient);
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .lines { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0.35; z-index: -1; }
+  .curve { animation: drift 40s ease-in-out infinite alternate; animation-delay: calc(var(--d) * -4s); }
+  @keyframes drift {
+    from { transform: translateY(-14px); }
+    to { transform: translateY(18px); }
+  }
+
+  .content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 56px;
+    padding-top: calc(var(--nav-h) + clamp(48px, 12vh, 130px));
+    padding-bottom: clamp(32px, 6vh, 56px);
+  }
+  .copy { max-width: 880px; }
+  .eyebrow { color: var(--tq-xl); margin-bottom: 24px; }
+  h1 {
+    font-weight: 300;
+    font-size: clamp(44px, 7.6vw, 96px);
+    line-height: 0.98;
+    letter-spacing: -0.035em;
+  }
+  h1 span { display: block; }
+  h1 .b { font-weight: 600; }
+  .sub { margin-top: 28px; max-width: 540px; font-size: clamp(17px, 1.5vw, 19px); color: rgba(255, 255, 255, 0.82); }
+  .btn { margin-top: 36px; }
+  .panel { align-self: flex-end; width: min(100%, 640px); }
+
+  @media (max-width: 720px) {
+    .panel { align-self: stretch; }
+  }
+</style>

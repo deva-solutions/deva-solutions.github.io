@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
+import Hero from './Hero.astro';
 import { getDict, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -12,6 +13,7 @@ const t = getDict(lang);
   <a class="skip" href="#main">{lang === 'it' ? 'Vai al contenuto' : 'Skip to content'}</a>
   <Nav lang={lang} />
   <main id="main">
+    <Hero lang={lang} />
     <section id="platform"></section>
     <section id="configs"></section>
     <section id="security"></section>
