@@ -1,0 +1,36 @@
+---
+import Section from './Section.astro';
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang).problem;
+---
+<Section id="problem" index="01" kicker={t.kicker} title={t.title}>
+  <div class="grid">
+    <p class="body reveal">{t.body}</p>
+    <ul class="points">
+      {t.points.map((p, i) => (
+        <li class="reveal" style={`--i:${i}`}>
+          <h3>{p.title}</h3>
+          <p>{p.body}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <figure class="quote reveal">
+    <blockquote>{t.quote}</blockquote>
+    <figcaption class="mono">— {t.quoteBy}</figcaption>
+  </figure>
+</Section>
+
+<style>
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
+  .body { font-size: 19px; color: rgba(255, 255, 255, 0.86); max-width: 52ch; }
+  .points { display: grid; gap: 28px; }
+  .points li { padding-left: 20px; border-left: 1px solid var(--tq); }
+  h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }
+  .points p { color: var(--muted); }
+  .quote { margin-top: clamp(64px, 9vw, 120px); padding-top: 40px; border-top: 1px solid var(--line); }
+  blockquote { font-size: clamp(26px, 3.4vw, 42px); font-weight: 300; line-height: 1.2; letter-spacing: -0.02em; max-width: 26ch; }
+  figcaption { margin-top: 18px; color: var(--tq-xl); }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+</style>

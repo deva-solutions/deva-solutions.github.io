@@ -1,0 +1,33 @@
+---
+import Section from './Section.astro';
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang).security;
+---
+<Section id="security" index="04" kicker={t.kicker} title={t.title} lead={t.lead} tone="ink-2">
+  <ul class="points">
+    {t.points.map((p, i) => (
+      <li class="reveal" style={`--i:${i}`}>
+        <h3>{p.title}</h3>
+        <p>{p.body}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="standards reveal">
+    <p class="mono label">{t.standardsLabel}</p>
+    <ul>{t.standards.map((s) => <li class="mono chip">{s}</li>)}</ul>
+  </div>
+</Section>
+
+<style>
+  .points { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px; }
+  .points li { padding-top: 22px; border-top: 1px solid var(--tq); }
+  h3 { font-size: 19px; font-weight: 600; margin-bottom: 10px; }
+  .points p { color: var(--muted); font-size: 15px; }
+  .standards { margin-top: 64px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .label { color: var(--muted); }
+  .standards ul { display: flex; gap: 10px; flex-wrap: wrap; }
+  .chip { color: var(--tq-xl); border: 1px solid rgba(125, 211, 252, 0.35); padding: 8px 12px; }
+  @media (max-width: 1000px) { .points { grid-template-columns: 1fr 1fr; } }
+  @media (max-width: 600px) { .points { grid-template-columns: 1fr; } }
+</style>

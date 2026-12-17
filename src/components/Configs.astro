@@ -1,0 +1,39 @@
+---
+import Section from './Section.astro';
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang).configs;
+---
+<Section id="configs" index="03" kicker={t.kicker} title={t.title} lead={t.lead}>
+  <ul class="cards">
+    {t.items.map((c, i) => (
+      <li class="card reveal" style={`--i:${i}`}>
+        <span class="mono n">0{i + 1}</span>
+        <h3>{c.name}</h3>
+        <p class="where">{c.where}</p>
+        <p class="body">{c.body}</p>
+        <p class="mono who">{c.who}</p>
+      </li>
+    ))}
+  </ul>
+  <div class="common reveal">
+    <p class="mono label">{t.commonTitle}</p>
+    <ul>{t.common.map((c) => <li>{c}</li>)}</ul>
+  </div>
+</Section>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .card { background: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px; transition: background-color 0.3s; }
+  .card:hover { background: #0d1a24; }
+  .n { color: var(--tq-l); }
+  h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; }
+  .where { color: #fff; font-weight: 500; }
+  .body { color: var(--muted); flex: 1; }
+  .who { color: var(--tq-xl); margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.6; }
+  .common { margin-top: 40px; display: flex; gap: 32px; align-items: baseline; flex-wrap: wrap; }
+  .common .label { color: var(--muted); }
+  .common ul { display: flex; gap: 12px 32px; flex-wrap: wrap; }
+  .common li::before { content: '✓'; color: var(--tq-l); margin-right: 10px; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } }
+</style>

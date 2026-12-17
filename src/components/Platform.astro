@@ -1,0 +1,50 @@
+---
+import Section from './Section.astro';
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang).platform;
+---
+<Section id="platform" index="02" kicker={t.kicker} title={t.title} lead={t.lead} tone="ink-2">
+  <ol class="flow">
+    {t.steps.map((s, i) => (
+      <li class="step reveal" style={`--i:${i}`}>
+        <span class="dot" aria-hidden="true"></span>
+        <span class="mono n">{s.n}</span>
+        <h3>{s.title}</h3>
+        <p>{s.body}</p>
+      </li>
+    ))}
+  </ol>
+  <p class="extra reveal"><span class="mono">+</span> {t.extra}</p>
+</Section>
+
+<style>
+  .flow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
+  .flow::before {
+    content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px;
+    background: linear-gradient(90deg, var(--tq), var(--tq-xl) 60%, rgba(125, 211, 252, 0.2));
+  }
+  .step { position: relative; padding: 36px 24px 0 0; }
+  .dot {
+    position: absolute; top: 0; left: 0; width: 11px; height: 11px; border-radius: 50%;
+    background: var(--ink-2); border: 1px solid var(--tq-l);
+    transition: background-color 0.4s, box-shadow 0.4s;
+    transition-delay: calc(var(--i, 0) * 160ms + 200ms);
+  }
+  .step:global(.is-in) .dot, :global(html:not(.js)) .dot {
+    background: var(--tq-l); box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.15), 0 0 24px rgba(2, 132, 199, 0.6);
+  }
+  .n { color: var(--tq-l); }
+  h3 { margin-top: 10px; font-size: 20px; font-weight: 600; }
+  .step p { margin-top: 10px; color: var(--muted); font-size: 15px; }
+  .extra { margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); color: var(--muted); }
+  .extra .mono { color: var(--tq-l); margin-right: 8px; }
+
+  @media (max-width: 900px) {
+    .flow { grid-template-columns: 1fr; }
+    .flow::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: linear-gradient(180deg, var(--tq), rgba(125, 211, 252, 0.2)); }
+    .step { padding: 0 0 36px 40px; }
+    .n { display: block; }
+    h3 { margin-top: 4px; }
+  }
+</style>

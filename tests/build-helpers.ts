@@ -1,14 +1,8 @@
-import { execSync } from 'node:child_process';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 
-let built = false;
-/** Build the site once per test run and return the two HTML pages. */
+/** The two built HTML pages (the build runs once in tests/global-setup.ts). */
 export function buildSite() {
-  if (!built) {
-    execSync('npx astro build', { stdio: 'pipe' });
-    built = true;
-  }
   return {
     it: readFileSync('dist/index.html', 'utf8'),
     en: readFileSync('dist/en/index.html', 'utf8'),

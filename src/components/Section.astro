@@ -1,0 +1,32 @@
+---
+interface Props {
+  id: string;
+  index: string;
+  kicker: string;
+  title: string;
+  lead?: string;
+  tone?: 'ink' | 'ink-2';
+}
+const { id, index, kicker, title, lead, tone = 'ink' } = Astro.props;
+---
+<section id={id} class:list={['section', tone]} aria-labelledby={`${id}-title`}>
+  <div class="wrap">
+    <header class="head reveal">
+      <p class="mono kicker"><span class="idx">{index}</span>{kicker}</p>
+      <h2 id={`${id}-title`}>{title}</h2>
+      {lead && <p class="lead">{lead}</p>}
+    </header>
+    <slot />
+  </div>
+</section>
+
+<style>
+  .section { padding-block: clamp(80px, 12vw, 150px); border-top: 1px solid var(--line); }
+  .ink { background: var(--ink); }
+  .ink-2 { background: var(--ink-2); }
+  .head { max-width: 820px; margin-bottom: clamp(40px, 6vw, 72px); }
+  .kicker { color: var(--muted); display: flex; gap: 14px; margin-bottom: 20px; }
+  .idx { color: var(--tq-l); }
+  h2 { font-size: clamp(32px, 4.6vw, 56px); font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; }
+  .lead { margin-top: 22px; color: var(--muted); font-size: clamp(17px, 1.4vw, 19px); max-width: 640px; }
+</style>

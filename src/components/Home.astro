@@ -3,6 +3,10 @@ import Base from '../layouts/Base.astro';
 import Nav from './Nav.astro';
 import Footer from './Footer.astro';
 import Hero from './Hero.astro';
+import Problem from './Problem.astro';
+import Platform from './Platform.astro';
+import Configs from './Configs.astro';
+import Security from './Security.astro';
 import { getDict, type Lang } from '../i18n';
 
 interface Props { lang: Lang }
@@ -14,9 +18,10 @@ const t = getDict(lang);
   <Nav lang={lang} />
   <main id="main">
     <Hero lang={lang} />
-    <section id="platform"></section>
-    <section id="configs"></section>
-    <section id="security"></section>
+    <Problem lang={lang} />
+    <Platform lang={lang} />
+    <Configs lang={lang} />
+    <Security lang={lang} />
     <section id="team"></section>
     <section id="contact"></section>
   </main>
