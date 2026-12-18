@@ -13,8 +13,8 @@ describe('hero', () => {
 
   it('shows the three metrics in the hero', () => {
     const hero = pages.it.match(/<section[^>]*id="top"[\s\S]*?<\/section>/)![0];
-    for (const v of ['99,7%', '~15 s', '0 errori']) expect(hero).toContain(v);
-    expect(pages.en).toContain('99.7%');
+    for (const v of ['98,6%', '~6 s', '0 errori']) expect(hero).toContain(v);
+    expect(pages.en).toContain('98.6%');
   });
 
   it('points the hero CTA to the contact section', () => {

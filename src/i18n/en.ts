@@ -27,8 +27,8 @@ export const en: Dict = {
     metricsLabel: 'Prototype results',
   },
   metrics: [
-    { value: '99.7%', label: 'extraction accuracy', note: 'F1 on synthetic test documents at 300 DPI.' },
-    { value: '~15 s', label: 'per page', note: 'On average, on a laptop, no server.' },
+    { value: '98.6%', label: 'extraction accuracy', note: 'Correct fields in test lists at 300 DPI. F1 100% on rows: no person or vehicle missed.' },
+    { value: '~6 s', label: 'per page', note: 'On average, on an on-site workstation with a consumer graphics card.' },
     { value: '0 errors', label: 'across ~7,000 fields', note: 'Tested on 13 real documents.' },
   ],
   problem: {
