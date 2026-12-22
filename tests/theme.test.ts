@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
-import { buildPrivacy, buildSite } from './build-helpers';
+import { buildSite } from './build-helpers';
 
 const css = readFileSync('src/styles/global.css', 'utf8');
 const tokens = (block: string) => Object.fromEntries([...block.matchAll(/--([\w-]+):\s*([^;]+);/g)].map((m) => [m[1], m[2]]));
@@ -33,7 +33,7 @@ describe('themes', () => {
   });
 
   it('every page has the labelled button and restores the choice before painting', () => {
-    for (const html of [...Object.values(buildSite()), ...Object.values(buildPrivacy())]) {
+    for (const html of Object.values(buildSite())) {
       expect(html).toMatch(/<button class="theme"[^>]*aria-label="[^"]+"/);
       expect(html.slice(0, html.indexOf('</head>'))).toContain("localStorage.getItem('theme')");
     }

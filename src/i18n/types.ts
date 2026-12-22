@@ -5,7 +5,6 @@ export interface Step { n: string; title: string; body: string }
 export interface ConfigItem { name: string; where: string; who: string; body: string }
 export interface Stat { value: string; label: string }
 export interface Mode { name: string; when: string; body: string; stats: Stat[] }
-export interface PrivacySection { title: string; body: string[] }
 export interface Point { title: string; body: string }
 export interface Audience { title: string; doc: string; check: string }
 export interface Member { name: string; initials: string; role: string; focus: string; linkedin?: string }
@@ -23,7 +22,6 @@ export interface Dict {
   results: { kicker: string; title: string; lead: string; disclaimer: string };
   audiences: { kicker: string; title: string; lead: string; docLabel: string; checkLabel: string; items: Audience[] };
   team: { kicker: string; title: string; members: Member[] };
-  contact: { kicker: string; title: string; body: string; cta: string; subject: string; emailLabel: string; privacy: string };
-  footer: { rights: string; status: string; tagline: string; privacy: string };
-  privacy: { metaTitle: string; metaDescription: string; kicker: string; title: string; updated: string; intro: string; sections: PrivacySection[] };
+  contact: { kicker: string; title: string; body: string; cta: string; subject: string; emailLabel: string };
+  footer: { rights: string; status: string; tagline: string };
 }

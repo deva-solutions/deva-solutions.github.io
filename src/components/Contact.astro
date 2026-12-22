@@ -1,5 +1,5 @@
 ---
-import { EMAIL, getDict, mailto, pagePath, type Lang } from '../i18n';
+import { EMAIL, getDict, mailto, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = getDict(lang).contact;
@@ -13,7 +13,6 @@ const t = getDict(lang).contact;
       <a class="btn btn-light" href={mailto(lang)}>{t.cta} <span class="arrow" aria-hidden="true">→</span></a>
       <p class="plain"><span class="mono label">{t.emailLabel}</span> <a href={`mailto:${EMAIL}`}>{EMAIL}</a></p>
     </div>
-    <p class="privacy reveal"><a href={pagePath(lang, 'privacy')}>{t.privacy}</a></p>
   </div>
 </section>
 
@@ -29,7 +28,6 @@ const t = getDict(lang).contact;
   h2 { font-size: clamp(44px, 7vw, 92px); font-weight: 300; line-height: 1; letter-spacing: -0.035em; }
   .body { margin-top: 28px; max-width: 560px; color: rgba(var(--fg-rgb), 0.82); font-size: 19px; }
   .actions { margin-top: 40px; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
-  .privacy { margin-top: 32px; font-size: 15px; color: rgba(var(--fg-rgb), 0.82); }
   .plain { color: rgba(var(--fg-rgb), 0.82); }
   .label { color: rgba(var(--fg-rgb), 0.7); margin-right: 6px; }
   .plain a { color: var(--strong); text-decoration: none; border-bottom: 1px solid var(--tq-xl); user-select: all; }

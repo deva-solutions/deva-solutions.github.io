@@ -9,14 +9,6 @@ export function buildSite() {
   };
 }
 
-/** The two built privacy pages. */
-export function buildPrivacy() {
-  return {
-    it: readFileSync('dist/privacy/index.html', 'utf8'),
-    en: readFileSync('dist/en/privacy/index.html', 'utf8'),
-  };
-}
-
 export function builtCss(): string {
   const dir = 'dist/_astro';
   return readdirSync(dir).filter((f) => f.endsWith('.css')).map((f) => readFileSync(join(dir, f), 'utf8')).join('\n');

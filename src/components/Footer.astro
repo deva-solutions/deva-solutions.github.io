@@ -1,9 +1,9 @@
 ---
 import Logo from './Logo.astro';
-import { EMAIL, getDict, pagePath, type Lang, type Page } from '../i18n';
+import { EMAIL, getDict, path, type Lang } from '../i18n';
 
-interface Props { lang: Lang; page?: Page }
-const { lang, page } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = getDict(lang);
 const other: Lang = lang === 'it' ? 'en' : 'it';
 const year = new Date().getFullYear();
@@ -16,8 +16,7 @@ const year = new Date().getFullYear();
     </div>
     <div class="meta">
       <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
-      <a class="mono lang" href={pagePath(lang, 'privacy')}>{t.footer.privacy}</a>
-      <a class="mono lang" href={pagePath(other, page)} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
+      <a class="mono lang" href={path(other)} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
       <p class="mono copy">© {year} DEVA · {t.footer.rights}</p>
       <p class="status">{t.footer.status}</p>
     </div>

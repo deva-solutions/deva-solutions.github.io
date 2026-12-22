@@ -161,28 +161,10 @@ export const it: Dict = {
     cta: 'Scrivici',
     subject: 'Richiesta pilota DEVA',
     emailLabel: 'Oppure scrivi a',
-    privacy: 'Come trattiamo i dati di chi ci scrive',
   },
   footer: {
     rights: 'Tutti i diritti riservati.',
     status: 'DEVA è un progetto in fase di costituzione.',
     tagline: 'Dati estratti. Dati verificati.',
-    privacy: 'Informativa privacy',
-  },
-  privacy: {
-    metaTitle: 'Informativa privacy · DEVA',
-    metaDescription: 'Quali dati personali tratta il sito di DEVA, perché, per quanto tempo e quali sono i vostri diritti.',
-    kicker: 'Privacy',
-    title: 'Informativa privacy',
-    updated: 'Aggiornata il 22 dicembre 2026',
-    intro: 'Questo sito presenta DEVA, un progetto in fase di costituzione. Non ha moduli da compilare, non usa cookie e non fa statistiche sulle visite. Trattiamo dati personali solo se ci scrivete.',
-    sections: [
-      { title: 'Chi tratta i dati', body: ['DEVA è un progetto in fase di costituzione. Fino ad allora i dati sono trattati dai tre promotori, come contitolari: Gabriele Vianello, Luca Marcianesi e Rania Zouaghi.', 'Per qualsiasi richiesta: deva.q160@gmail.com'] },
-      { title: 'Quali dati e perché', body: ['Se ci scrivete, riceviamo il vostro indirizzo email e ciò che inserite nel messaggio, come nome, ente e recapiti. Li usiamo solo per rispondervi e per organizzare un eventuale pilota.', 'La base giuridica è il nostro legittimo interesse a rispondere a chi ci contatta o, se chiedete un pilota per voi, l’esecuzione di misure precontrattuali (articolo 6, paragrafo 1, lettere f e b del GDPR). Scriverci è facoltativo: senza un recapito, però, non possiamo rispondervi.', 'Non inviateci per email documenti con dati di altre persone. Per provare DEVA su documenti veri concorderemo prima modalità e accordi adatti.'] },
-      { title: 'Chi altro li riceve', body: ['La nostra casella di posta è fornita da Google. Il sito è ospitato da GitHub Pages, che registra l’indirizzo IP dei visitatori per motivi di sicurezza: noi non riceviamo quei registri.', 'Entrambi i servizi possono trattare dati anche fuori dall’Unione europea, con le garanzie descritte nelle rispettive informative. Non vendiamo i dati e non li usiamo per invii pubblicitari.'] },
-      { title: 'Per quanto tempo', body: ['Conserviamo i messaggi per il tempo necessario a gestire la richiesta e non oltre 12 mesi dall’ultimo contatto, salvo obblighi di legge o l’avvio di una collaborazione.'] },
-      { title: 'Cosa resta nel vostro browser', body: ['Se cambiate tra modalità chiara e scura, la scelta viene salvata nel vostro browser per ritrovarla alla visita successiva. Non ci viene inviata.'] },
-      { title: 'I vostri diritti', body: ['Potete chiederci di accedere ai vostri dati, correggerli, cancellarli, limitarne l’uso o riceverne una copia, e potete opporvi al trattamento. Basta scrivere a deva.q160@gmail.com', 'Se ritenete che i vostri dati non siano trattati correttamente, potete presentare un reclamo al Garante per la protezione dei dati personali (garanteprivacy.it).', 'Non prendiamo decisioni automatizzate basate sui dati di chi ci scrive.'] },
-    ],
   },
 };

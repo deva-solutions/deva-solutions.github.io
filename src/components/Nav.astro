@@ -1,9 +1,9 @@
 ---
 import Logo from './Logo.astro';
-import { getDict, pagePath, path, type Lang, type Page } from '../i18n';
+import { getDict, path, type Lang } from '../i18n';
 
-interface Props { lang: Lang; page?: Page }
-const { lang, page } = Astro.props;
+interface Props { lang: Lang }
+const { lang } = Astro.props;
 const t = getDict(lang);
 const other: Lang = lang === 'it' ? 'en' : 'it';
 const links = [
@@ -23,7 +23,7 @@ const links = [
       </ul>
     </nav>
     <div class="right">
-      <a class="lang mono" href={pagePath(other, page)} hreflang={other} lang={other} aria-label={t.nav.switchLabel}>{t.nav.switchTo}</a>
+      <a class="lang mono" href={path(other)} hreflang={other} lang={other} aria-label={t.nav.switchLabel}>{t.nav.switchTo}</a>
       <button class="theme" type="button" data-light={t.nav.toLight} data-dark={t.nav.toDark} aria-label={t.nav.toLight} title={t.nav.toLight}>
         <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
         <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
