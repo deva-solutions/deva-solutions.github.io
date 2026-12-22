@@ -32,4 +32,10 @@ describe('results, audiences, team, contact', () => {
     const footer = pages.it.match(/<footer[\s\S]*?<\/footer>/)![0].replace(/<[^>]+>/g, ' ');
     expect(footer).toContain('deva.q160@gmail.com');
   });
+
+  it('says in the footer that the company is not incorporated yet', () => {
+    const footer = (html: string) => html.match(/<footer[\s\S]*?<\/footer>/)![0];
+    expect(footer(pages.it)).toContain('progetto in fase di costituzione');
+    expect(footer(pages.en)).toContain('in the process of being incorporated');
+  });
 });

@@ -20,6 +20,14 @@ describe('problem, platform, configs, security', () => {
     expect(ol.match(/<li/g)).toHaveLength(5);
   });
 
+  it('gives each reading mode its own figures, and none to the deployments', () => {
+    const it_ = sectionText(pages.it, 'modes');
+    for (const v of ['Rapida', '98,4%', '~8 s', 'Adattiva', '99%', '97%', '~12 s']) expect(it_).toContain(v);
+    const en = sectionText(pages.en, 'modes');
+    for (const v of ['Fast', '98.4%', 'Adaptive', '97%']) expect(en).toContain(v);
+    expect(sectionText(pages.it, 'configs')).not.toMatch(/%|\d s\b/);
+  });
+
   it('names the three deployments', () => {
     const it_ = sectionText(pages.it, 'configs');
     for (const n of ['Sicura', 'Compatta', 'Cloud europeo']) expect(it_).toContain(n);

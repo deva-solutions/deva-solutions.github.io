@@ -27,9 +27,9 @@ export const it: Dict = {
     metricsLabel: 'Risultati del prototipo',
   },
   metrics: [
-    { value: '98,6%', label: 'accuratezza di estrazione', note: 'Campi corretti in elenchi di prova a 300 DPI. F1 100% sulle righe: nessuna persona o veicolo mancante.' },
-    { value: '~6 s', label: 'per pagina', note: 'In media, su una workstation in sede con scheda grafica consumer.' },
-    { value: '0 errori', label: 'su ~7.000 campi', note: 'Test su 13 documenti reali.' },
+    { value: 'oltre 98%', label: 'campi corretti su formati noti', note: 'Su 20 elenchi di prova multipagina a 300 DPI, oltre 10.000 campi: 98,4% con la lettura Rapida, 99% con l’Adattiva.' },
+    { value: '8-12 s', label: 'per pagina', note: 'In media su 93 pagine: ~8 s con la lettura Rapida, ~12 s con l’Adattiva, su una workstation in sede con scheda grafica consumer.' },
+    { value: '1.800', label: 'righe trovate su 1.800, lettura Adattiva', note: 'Persone, veicoli e mezzi in 26 elenchi di prova, 6 dei quali con formati mai visti: nessuna riga persa con la lettura Adattiva.' },
   ],
   problem: {
     kicker: 'Il problema',
@@ -55,6 +55,33 @@ export const it: Dict = {
       { n: '05', title: 'Dato verificato', body: 'I dati confermati entrano nel database o nel gestionale dell’ufficio.' },
     ],
     extra: 'Sui dati verificati: analisi delle anomalie e incroci tra documenti.',
+  },
+  modes: {
+    kicker: 'Lettura',
+    title: 'Un solo DEVA, due modi di leggere.',
+    lead: 'Si sceglie in base ai documenti che arrivano in ufficio. Interfaccia, controlli e archivio restano gli stessi.',
+    items: [
+      {
+        name: 'Rapida',
+        when: 'Per chi riceve sempre gli stessi moduli',
+        body: 'Pensata per grandi volumi di documenti con un formato noto.',
+        stats: [
+          { value: '98,4%', label: 'campi corretti su formati noti' },
+          { value: '~8 s', label: 'per pagina' },
+        ],
+      },
+      {
+        name: 'Adattiva',
+        when: 'Per chi riceve documenti da fonti diverse',
+        body: 'Pensata per impaginazioni che cambiano da un mittente all’altro, anche mai viste prima.',
+        stats: [
+          { value: '99%', label: 'campi corretti su formati noti' },
+          { value: '97%', label: 'campi corretti su formati mai visti' },
+          { value: '~12 s', label: 'per pagina' },
+        ],
+      },
+    ],
+    note: 'Misure del prototipo in sede, su una workstation con scheda grafica consumer. Accuratezza sui campi delle righe trovate: 20 elenchi di prova per i formati noti, 6 per quelli mai visti.',
   },
   configs: {
     kicker: 'Configurazioni',
@@ -99,7 +126,7 @@ export const it: Dict = {
   results: {
     kicker: 'Risultati',
     title: 'Il prototipo, misurato.',
-    lead: 'Abbiamo testato il prototipo su documenti reali e di prova, con dati di riferimento verificati a mano.',
+    lead: 'Abbiamo testato il prototipo su documenti di prova, confrontando ogni campo con i dati di riferimento.',
     disclaimer: 'Risultati del prototipo in condizioni di test. Le prestazioni dipendono dal tipo e dalla qualità dei documenti.',
   },
   audiences: {
@@ -134,6 +161,7 @@ export const it: Dict = {
   },
   footer: {
     rights: 'Tutti i diritti riservati.',
+    status: 'DEVA è un progetto in fase di costituzione.',
     tagline: 'Dati estratti. Dati verificati.',
   },
 };

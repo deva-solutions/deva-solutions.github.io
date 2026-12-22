@@ -18,6 +18,7 @@ const year = new Date().getFullYear();
       <a class="email" href={`mailto:${EMAIL}`}>{EMAIL}</a>
       <a class="mono lang" href={path(other)} hreflang={other} lang={other}>{t.nav.switchLabel}</a>
       <p class="mono copy">© {year} DEVA · {t.footer.rights}</p>
+      <p class="status">{t.footer.status}</p>
     </div>
   </div>
 </footer>
@@ -31,5 +32,6 @@ const year = new Date().getFullYear();
   .lang { color: var(--muted); text-decoration: none; }
   .lang:hover { color: #fff; }
   .copy { color: var(--muted); }
+  .status { color: var(--muted); font-size: 14px; }
   @media (max-width: 640px) { .meta { justify-items: start; text-align: left; } }
 </style>

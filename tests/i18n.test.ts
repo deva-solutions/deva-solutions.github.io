@@ -14,6 +14,7 @@ describe('i18n dictionaries', () => {
     for (const d of [it_, en]) {
       expect(d.metrics).toHaveLength(3);
       expect(d.platform.steps).toHaveLength(5);
+      expect(d.modes.items).toHaveLength(2);
       expect(d.configs.items).toHaveLength(3);
       expect(d.audiences.items).toHaveLength(4);
       expect(d.team.members).toHaveLength(3);

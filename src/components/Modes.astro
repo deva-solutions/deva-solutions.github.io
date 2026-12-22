@@ -1,0 +1,41 @@
+---
+import Section from './Section.astro';
+import { getDict, type Lang } from '../i18n';
+interface Props { lang: Lang }
+const t = getDict(Astro.props.lang).modes;
+---
+<Section id="modes" index="03" kicker={t.kicker} title={t.title} lead={t.lead}>
+  <ul class="cards">
+    {t.items.map((m, i) => (
+      <li class="card reveal" style={`--i:${i}`}>
+        <h3>{m.name}</h3>
+        <p class="when">{m.when}</p>
+        <p class="body">{m.body}</p>
+        <dl>
+          {m.stats.map((s) => (
+            <div>
+              <dt>{s.label}</dt>
+              <dd>{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </li>
+    ))}
+  </ul>
+  <p class="note">{t.note}</p>
+</Section>
+
+<style>
+  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .card { background: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px; transition: background-color 0.3s; }
+  .card:hover { background: #0d1a24; }
+  h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; }
+  .when { color: #fff; font-weight: 500; }
+  .body { color: var(--muted); flex: 1; max-width: 46ch; }
+  dl { margin: 20px 0 0; }
+  dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); }
+  dt { color: var(--muted); font-size: 15px; }
+  dd { margin: 0; color: var(--tq-xl); font-size: 28px; letter-spacing: -0.02em; line-height: 1.1; white-space: nowrap; }
+  .note { margin-top: 32px; color: var(--muted); font-size: 14px; max-width: 78ch; }
+  @media (max-width: 900px) { .cards { grid-template-columns: 1fr; } .card { padding: 28px 22px; } }
+</style>

@@ -4,7 +4,7 @@ import { getDict, type Lang } from '../i18n';
 interface Props { lang: Lang }
 const t = getDict(Astro.props.lang).configs;
 ---
-<Section id="configs" index="03" kicker={t.kicker} title={t.title} lead={t.lead}>
+<Section id="configs" index="04" kicker={t.kicker} title={t.title} lead={t.lead}>
   <ul class="cards">
     {t.items.map((c, i) => (
       <li class="card reveal" style={`--i:${i}`}>

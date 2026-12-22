@@ -27,9 +27,9 @@ export const en: Dict = {
     metricsLabel: 'Prototype results',
   },
   metrics: [
-    { value: '98.6%', label: 'extraction accuracy', note: 'Correct fields in test lists at 300 DPI. F1 100% on rows: no person or vehicle missed.' },
-    { value: '~6 s', label: 'per page', note: 'On average, on an on-site workstation with a consumer graphics card.' },
-    { value: '0 errors', label: 'across ~7,000 fields', note: 'Tested on 13 real documents.' },
+    { value: 'over 98%', label: 'correct fields on known formats', note: 'Across 20 multi-page test lists at 300 DPI, over 10,000 fields: 98.4% with Fast reading, 99% with Adaptive.' },
+    { value: '8-12 s', label: 'per page', note: 'Average over 93 pages: ~8 s with Fast reading, ~12 s with Adaptive, on an on-site workstation with a consumer graphics card.' },
+    { value: '1,800', label: 'rows found out of 1,800, Adaptive reading', note: 'People, vehicles and trucks in 26 test lists, 6 of them in unseen formats: no row missed with Adaptive reading.' },
   ],
   problem: {
     kicker: 'The problem',
@@ -55,6 +55,33 @@ export const en: Dict = {
       { n: '05', title: 'Verified data', body: 'Confirmed data flows into the office’s database or management system.' },
     ],
     extra: 'On verified data: anomaly analysis and cross-document checks.',
+  },
+  modes: {
+    kicker: 'Reading',
+    title: 'One DEVA, two ways of reading.',
+    lead: 'Choose according to the documents your office receives. Interface, checks and archive stay the same.',
+    items: [
+      {
+        name: 'Fast',
+        when: 'For offices that always receive the same forms',
+        body: 'Designed for large volumes of documents in a known format.',
+        stats: [
+          { value: '98.4%', label: 'correct fields on known formats' },
+          { value: '~8 s', label: 'per page' },
+        ],
+      },
+      {
+        name: 'Adaptive',
+        when: 'For offices that receive documents from many sources',
+        body: 'Designed for layouts that change from one sender to the next, even ones never seen before.',
+        stats: [
+          { value: '99%', label: 'correct fields on known formats' },
+          { value: '97%', label: 'correct fields on unseen formats' },
+          { value: '~12 s', label: 'per page' },
+        ],
+      },
+    ],
+    note: 'Prototype measured on premises, on a workstation with a consumer graphics card. Accuracy on the fields of the rows found: 20 test lists for known formats, 6 for unseen ones.',
   },
   configs: {
     kicker: 'Deployments',
@@ -99,7 +126,7 @@ export const en: Dict = {
   results: {
     kicker: 'Results',
     title: 'The prototype, measured.',
-    lead: 'We tested the prototype on real and test documents, against reference data checked by hand.',
+    lead: 'We tested the prototype on test documents, comparing every field with the reference data.',
     disclaimer: 'Prototype results under test conditions. Performance depends on document type and quality.',
   },
   audiences: {
@@ -134,6 +161,7 @@ export const en: Dict = {
   },
   footer: {
     rights: 'All rights reserved.',
+    status: 'DEVA is a project in the process of being incorporated.',
     tagline: 'Extracted data. Verified data.',
   },
 };

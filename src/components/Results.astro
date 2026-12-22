@@ -6,7 +6,7 @@ interface Props { lang: Lang }
 const d = getDict(Astro.props.lang);
 const t = d.results;
 ---
-<Section id="results" index="05" kicker={t.kicker} title={t.title} lead={t.lead}>
+<Section id="results" index="06" kicker={t.kicker} title={t.title} lead={t.lead}>
   <MetricsPanel items={d.metrics} variant="full" label={t.kicker} />
   <p class="disclaimer">{t.disclaimer}</p>
 </Section>
