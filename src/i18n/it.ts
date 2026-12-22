@@ -9,6 +9,7 @@ export const it: Dict = {
   },
   nav: {
     platform: 'Piattaforma',
+    modes: 'Lettura',
     configs: 'Configurazioni',
     security: 'Sicurezza',
     team: 'Team',

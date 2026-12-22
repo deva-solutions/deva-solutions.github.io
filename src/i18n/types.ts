@@ -11,7 +11,7 @@ export interface Member { name: string; initials: string; role: string; focus: s
 
 export interface Dict {
   meta: { title: string; description: string; ogLocale: string };
-  nav: { platform: string; configs: string; security: string; team: string; cta: string; menu: string; close: string; switchTo: string; switchLabel: string };
+  nav: { platform: string; modes: string; configs: string; security: string; team: string; cta: string; menu: string; close: string; switchTo: string; switchLabel: string };
   hero: { eyebrow: string; titleA: string; titleB: string; sub: string; cta: string; metricsLabel: string };
   metrics: Metric[];
   problem: { kicker: string; title: string; body: string; points: Point[]; quote: string; quoteBy: string };

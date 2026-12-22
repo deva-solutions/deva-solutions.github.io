@@ -28,6 +28,12 @@ describe('problem, platform, configs, security', () => {
     expect(sectionText(pages.it, 'configs')).not.toMatch(/%|\d s\b/);
   });
 
+  it('links the reading modes from both the desktop and the mobile menu', () => {
+    const header = (html: string) => html.match(/<header[\s\S]*?<\/header>/)![0];
+    expect(header(pages.it).match(/href="\/#modes"[^>]*>Lettura</g)).toHaveLength(2);
+    expect(header(pages.en).match(/href="\/en\/#modes"[^>]*>Reading</g)).toHaveLength(2);
+  });
+
   it('names the three deployments', () => {
     const it_ = sectionText(pages.it, 'configs');
     for (const n of ['Sicura', 'Compatta', 'Cloud europeo']) expect(it_).toContain(n);
