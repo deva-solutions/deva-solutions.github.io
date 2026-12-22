@@ -27,7 +27,7 @@ const t = getDict(Astro.props.lang).security;
   .standards { margin-top: 64px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
   .label { color: var(--muted); }
   .standards ul { display: flex; gap: 10px; flex-wrap: wrap; }
-  .chip { color: var(--tq-xl); border: 1px solid rgba(125, 211, 252, 0.35); padding: 8px 12px; }
+  .chip { color: var(--tq-xl); border: 1px solid rgba(var(--accent-rgb), 0.35); padding: 8px 12px; }
   @media (max-width: 1000px) { .points { grid-template-columns: 1fr 1fr; } }
   @media (max-width: 600px) { .points { grid-template-columns: 1fr; } }
 </style>

@@ -25,10 +25,10 @@ const t = getDict(Astro.props.lang).configs;
 <style>
   .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .card { background: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px; transition: background-color 0.3s; }
-  .card:hover { background: #0d1a24; }
+  .card:hover { background: var(--card-hover); }
   .n { color: var(--tq-l); }
   h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; }
-  .where { color: #fff; font-weight: 500; }
+  .where { color: var(--strong); font-weight: 500; }
   .body { color: var(--muted); flex: 1; }
   .who { color: var(--tq-xl); margin-top: 12px; padding-top: 16px; border-top: 1px solid var(--line); line-height: 1.6; }
   .common { margin-top: 40px; display: flex; gap: 32px; align-items: baseline; flex-wrap: wrap; }

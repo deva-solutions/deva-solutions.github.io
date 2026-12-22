@@ -22,7 +22,7 @@ const t = getDict(Astro.props.lang).platform;
   .flow { position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0; }
   .flow::before {
     content: ''; position: absolute; left: 0; right: 0; top: 5px; height: 1px;
-    background: linear-gradient(90deg, var(--tq), var(--tq-xl) 60%, rgba(125, 211, 252, 0.2));
+    background: linear-gradient(90deg, var(--tq), var(--tq-xl) 60%, rgba(var(--accent-rgb), 0.2));
   }
   .step { position: relative; padding: 36px 24px 0 0; }
   .dot {
@@ -32,7 +32,7 @@ const t = getDict(Astro.props.lang).platform;
     transition-delay: calc(var(--i, 0) * 160ms + 200ms);
   }
   .step:global(.is-in) .dot, :global(html:not(.js)) .dot {
-    background: var(--tq-l); box-shadow: 0 0 0 5px rgba(56, 189, 248, 0.15), 0 0 24px rgba(2, 132, 199, 0.6);
+    background: var(--tq-l); box-shadow: var(--glow);
   }
   .n { color: var(--tq-l); }
   h3 { margin-top: 10px; font-size: 20px; font-weight: 600; }
@@ -42,7 +42,7 @@ const t = getDict(Astro.props.lang).platform;
 
   @media (max-width: 900px) {
     .flow { grid-template-columns: 1fr; }
-    .flow::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: linear-gradient(180deg, var(--tq), rgba(125, 211, 252, 0.2)); }
+    .flow::before { left: 5px; right: auto; top: 0; bottom: 0; width: 1px; height: auto; background: linear-gradient(180deg, var(--tq), rgba(var(--accent-rgb), 0.2)); }
     .step { padding: 0 0 36px 40px; }
     .n { display: block; }
     h3 { margin-top: 4px; }

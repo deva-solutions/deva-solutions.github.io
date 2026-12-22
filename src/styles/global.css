@@ -15,6 +15,15 @@
   --muted: #a3b1bf;
   --line: rgba(255, 255, 255, 0.09);
   --hero-gradient: linear-gradient(160deg, #0b1218 0%, #072538 45%, #035b8a 85%, #0284c7 100%);
+  --contact-gradient: linear-gradient(200deg, #0b1218 0%, #072538 50%, #035b8a 100%);
+  --strong: #fff;
+  --fg-rgb: 255, 255, 255;
+  --accent-rgb: 125, 211, 252;
+  --card-hover: #0d1a24;
+  --glass: rgba(11, 18, 24, 0.38);
+  --nav-bg: rgba(11, 18, 24, 0.82);
+  --glow: 0 0 0 5px rgba(56, 189, 248, 0.15), 0 0 24px rgba(2, 132, 199, 0.6);
+  color-scheme: dark;
 
   --sans: 'Inter Tight Variable', 'Inter Tight', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
@@ -22,6 +31,27 @@
   --pad-x: clamp(20px, 5vw, 64px);
   --max: 1240px;
   --nav-h: 68px;
+}
+
+/* Light theme: same tokens, swapped. Chosen with the button in the nav, dark is the default. */
+:root[data-theme='light'] {
+  --ink: #ffffff;
+  --ink-2: #f1f6fa;
+  --tq-l: #0369a1;
+  --tq-xl: #075985;
+  --text: #0b1218;
+  --muted: #4a5a69;
+  --line: rgba(11, 18, 24, 0.13);
+  --hero-gradient: linear-gradient(160deg, #ffffff 0%, #eaf4fb 45%, #c6e4f6 85%, #a6d8f4 100%);
+  --contact-gradient: linear-gradient(200deg, #ffffff 0%, #eaf4fb 50%, #bfe1f5 100%);
+  --strong: #0b1218;
+  --fg-rgb: 11, 18, 24;
+  --accent-rgb: 3, 105, 161;
+  --card-hover: #f5fafd;
+  --glass: rgba(255, 255, 255, 0.55);
+  --nav-bg: rgba(255, 255, 255, 0.86);
+  --glow: 0 0 0 5px rgba(3, 105, 161, 0.12);
+  color-scheme: light;
 }
 
 *,
@@ -63,10 +93,10 @@ img, svg { display: block; max-width: 100%; }
   border: 1px solid transparent;
   transition: background-color 0.2s, color 0.2s, border-color 0.2s;
 }
-.btn-light { background: #fff; color: var(--ink); }
+.btn-light { background: var(--strong); color: var(--ink); }
 .btn-light:hover { background: var(--tq-xl); }
-.btn-ghost { border-color: rgba(255, 255, 255, 0.35); color: #fff; }
-.btn-ghost:hover { border-color: #fff; }
+.btn-ghost { border-color: rgba(var(--fg-rgb), 0.35); color: var(--strong); }
+.btn-ghost:hover { border-color: var(--strong); }
 .btn .arrow { transition: transform 0.2s; }
 .btn:hover .arrow { transform: translateX(3px); }
 
@@ -79,7 +109,7 @@ img, svg { display: block; max-width: 100%; }
 
 .skip {
   position: absolute; left: 12px; top: -60px; z-index: 100;
-  background: #fff; color: var(--ink); padding: 10px 16px; font-weight: 600;
+  background: var(--strong); color: var(--ink); padding: 10px 16px; font-weight: 600;
 }
 .skip:focus { top: 12px; }
 

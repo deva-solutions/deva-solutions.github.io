@@ -1,9 +1,9 @@
 ---
 import Logo from './Logo.astro';
-import { getDict, path, type Lang } from '../i18n';
+import { getDict, pagePath, path, type Lang, type Page } from '../i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; page?: Page }
+const { lang, page } = Astro.props;
 const t = getDict(lang);
 const other: Lang = lang === 'it' ? 'en' : 'it';
 const links = [
@@ -23,7 +23,11 @@ const links = [
       </ul>
     </nav>
     <div class="right">
-      <a class="lang mono" href={path(other)} hreflang={other} lang={other} aria-label={t.nav.switchLabel}>{t.nav.switchTo}</a>
+      <a class="lang mono" href={pagePath(other, page)} hreflang={other} lang={other} aria-label={t.nav.switchLabel}>{t.nav.switchTo}</a>
+      <button class="theme" type="button" data-light={t.nav.toLight} data-dark={t.nav.toDark} aria-label={t.nav.toLight} title={t.nav.toLight}>
+        <svg class="sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>
+        <svg class="moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z"/></svg>
+      </button>
       <a class="cta" href={path(lang, 'contact')}>{t.nav.cta}</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="mobile-menu" data-open={t.nav.menu} data-close={t.nav.close}>
         <span class="sr-only">{t.nav.menu}</span>
@@ -44,6 +48,23 @@ const links = [
   const btn = nav.querySelector<HTMLButtonElement>('.burger')!;
   const menu = nav.querySelector<HTMLElement>('#mobile-menu')!;
   const label = btn.querySelector('.sr-only')!;
+
+  const root = document.documentElement;
+  const theme = nav.querySelector<HTMLButtonElement>('.theme')!;
+  const showTheme = () => {
+    const light = root.dataset.theme === 'light';
+    const text = light ? theme.dataset.dark! : theme.dataset.light!;
+    theme.setAttribute('aria-label', text);
+    theme.title = text;
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = light ? '#ffffff' : '#0b1218';
+  };
+  showTheme();
+  theme.addEventListener('click', () => {
+    if (root.dataset.theme === 'light') delete root.dataset.theme;
+    else root.dataset.theme = 'light';
+    try { localStorage.setItem('theme', root.dataset.theme ?? 'dark'); } catch { /* storage off: the choice lasts for this page */ }
+    showTheme();
+  });
 
   const onScroll = () => nav.classList.toggle('solid', window.scrollY > 24);
   onScroll();
@@ -67,27 +88,32 @@ const links = [
     border-bottom: 1px solid transparent;
   }
   .nav:global(.solid), .nav:global(.open) {
-    background: rgba(11, 18, 24, 0.82);
+    background: var(--nav-bg);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
     border-bottom-color: var(--line);
   }
   .bar { height: var(--nav-h); display: flex; align-items: center; justify-content: space-between; gap: 24px; }
   .desktop ul { display: flex; gap: 32px; }
-  .desktop a, .mobile a { text-decoration: none; color: rgba(255, 255, 255, 0.78); font-size: 14px; transition: color 0.2s; }
-  .desktop a:hover { color: #fff; }
+  .desktop a, .mobile a { text-decoration: none; color: rgba(var(--fg-rgb), 0.78); font-size: 14px; transition: color 0.2s; }
+  .desktop a:hover { color: var(--strong); }
   .right { display: flex; align-items: center; gap: 18px; }
-  .lang { text-decoration: none; color: rgba(255, 255, 255, 0.78); padding: 6px 8px; border: 1px solid rgba(255, 255, 255, 0.2); }
-  .lang:hover { color: #fff; border-color: #fff; }
-  .cta { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); background: #fff; padding: 9px 16px; }
+  .lang { text-decoration: none; color: rgba(var(--fg-rgb), 0.78); padding: 6px 8px; border: 1px solid rgba(var(--fg-rgb), 0.2); }
+  .lang:hover { color: var(--strong); border-color: var(--strong); }
+  .theme { display: none; place-items: center; width: 34px; height: 32px; padding: 0; background: none; color: rgba(var(--fg-rgb), 0.78); border: 1px solid rgba(var(--fg-rgb), 0.2); cursor: pointer; }
+  .theme:hover { color: var(--strong); border-color: var(--strong); }
+  :global(html.js) .theme { display: grid; }
+  .moon, :global(html[data-theme='light']) .sun { display: none; }
+  :global(html[data-theme='light']) .moon { display: block; }
+  .cta { font-size: 14px; font-weight: 600; text-decoration: none; color: var(--ink); background: var(--strong); padding: 9px 16px; }
   .cta:hover { background: var(--tq-xl); }
-  .burger { display: none; background: none; border: 0; padding: 10px; color: #fff; cursor: pointer; }
+  .burger { display: none; background: none; border: 0; padding: 10px; color: var(--strong); cursor: pointer; }
   .burger .lines { display: grid; gap: 6px; width: 22px; }
   .burger i { display: block; height: 1.5px; background: currentColor; transition: transform 0.25s; }
   .nav:global(.open) .burger i:first-child { transform: translateY(3.75px) rotate(45deg); }
   .nav:global(.open) .burger i:last-child { transform: translateY(-3.75px) rotate(-45deg); }
   .mobile ul { display: grid; padding-block: 12px 28px; }
-  .mobile a { display: block; padding: 14px 0; font-size: 20px; color: #fff; border-bottom: 1px solid var(--line); }
+  .mobile a { display: block; padding: 14px 0; font-size: 20px; color: var(--strong); border-bottom: 1px solid var(--line); }
 
   @media (max-width: 900px) {
     .desktop, .cta { display: none; }

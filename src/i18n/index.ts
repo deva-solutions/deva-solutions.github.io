@@ -19,6 +19,13 @@ export function path(lang: Lang, hash?: string): string {
   return hash ? `${base}#${hash}` : base;
 }
 
+export type Page = 'privacy';
+
+/** Localized URL of a page: the home when `page` is missing, else `/privacy/` or `/en/privacy/`. */
+export function pagePath(lang: Lang, page?: Page): string {
+  return page ? `${path(lang)}${page}/` : path(lang);
+}
+
 export function mailto(lang: Lang): string {
   return `mailto:${EMAIL}?subject=${encodeURIComponent(getDict(lang).contact.subject)}`;
 }

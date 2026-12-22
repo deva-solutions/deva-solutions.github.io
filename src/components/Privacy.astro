@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from './Nav.astro';
+import Footer from './Footer.astro';
+import { getDict, type Lang } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = getDict(lang).privacy;
+---
+<Base lang={lang} page="privacy">
+  <a class="skip" href="#main">{lang === 'it' ? 'Vai al contenuto' : 'Skip to content'}</a>
+  <Nav lang={lang} page="privacy" />
+  <main id="main" class="wrap">
+    <article>
+      <p class="mono kicker">{t.kicker}</p>
+      <h1>{t.title}</h1>
+      <p class="mono updated">{t.updated}</p>
+      <p class="intro">{t.intro}</p>
+      {t.sections.map((s) => (
+        <section>
+          <h2>{s.title}</h2>
+          {s.body.map((p) => <p>{p}</p>)}
+        </section>
+      ))}
+    </article>
+  </main>
+  <Footer lang={lang} page="privacy" />
+</Base>
+
+<style>
+  main { padding-top: calc(var(--nav-h) + clamp(48px, 9vw, 110px)); padding-bottom: clamp(72px, 10vw, 130px); }
+  article { max-width: 720px; }
+  .kicker { color: var(--tq-l); margin-bottom: 20px; }
+  h1 { font-size: clamp(36px, 5vw, 60px); font-weight: 400; line-height: 1.05; letter-spacing: -0.03em; }
+  .updated { color: var(--muted); margin-top: 20px; }
+  .intro { margin-top: 32px; font-size: 19px; color: rgba(var(--fg-rgb), 0.86); }
+  section { margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--line); }
+  h2 { font-size: 21px; font-weight: 600; letter-spacing: -0.01em; }
+  section p { margin-top: 12px; color: var(--muted); }
+</style>

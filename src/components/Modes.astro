@@ -28,9 +28,9 @@ const t = getDict(Astro.props.lang).modes;
 <style>
   .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
   .card { background: var(--ink); padding: 36px 32px; display: flex; flex-direction: column; gap: 12px; transition: background-color 0.3s; }
-  .card:hover { background: #0d1a24; }
+  .card:hover { background: var(--card-hover); }
   h3 { font-size: 28px; font-weight: 500; letter-spacing: -0.02em; }
-  .when { color: #fff; font-weight: 500; }
+  .when { color: var(--strong); font-weight: 500; }
   .body { color: var(--muted); flex: 1; max-width: 46ch; }
   dl { margin: 20px 0 0; }
   dl div { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 14px 0; border-top: 1px solid var(--line); }

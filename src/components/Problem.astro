@@ -24,7 +24,7 @@ const t = getDict(Astro.props.lang).problem;
 
 <style>
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
-  .body { font-size: 19px; color: rgba(255, 255, 255, 0.86); max-width: 52ch; }
+  .body { font-size: 19px; color: rgba(var(--fg-rgb), 0.86); max-width: 52ch; }
   .points { display: grid; gap: 28px; }
   .points li { padding-left: 20px; border-left: 1px solid var(--tq); }
   h3 { font-size: 18px; font-weight: 600; margin-bottom: 6px; }

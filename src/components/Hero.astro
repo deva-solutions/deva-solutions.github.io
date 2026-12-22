@@ -52,10 +52,10 @@ const t = getDict(lang);
   }
   h1 span { display: block; }
   h1 .b { font-weight: 600; }
-  .sub { margin-top: 28px; max-width: 540px; font-size: clamp(17px, 1.5vw, 19px); color: rgba(255, 255, 255, 0.82); }
+  .sub { margin-top: 28px; max-width: 540px; font-size: clamp(17px, 1.5vw, 19px); color: rgba(var(--fg-rgb), 0.82); }
   .btn { margin-top: 36px; }
   .panel { align-self: flex-end; width: min(100%, 640px); }
-  .caption { color: rgba(255, 255, 255, 0.7); margin-bottom: 10px; }
+  .caption { color: rgba(var(--fg-rgb), 0.7); margin-bottom: 10px; }
 
   @media (max-width: 720px) {
     .panel { align-self: stretch; }

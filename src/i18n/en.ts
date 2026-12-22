@@ -18,6 +18,8 @@ export const en: Dict = {
     close: 'Close menu',
     switchTo: 'IT',
     switchLabel: 'Versione italiana',
+    toLight: 'Switch to light mode',
+    toDark: 'Switch to dark mode',
   },
   hero: {
     eyebrow: 'Extraction · Validation · Data quality',
@@ -159,10 +161,28 @@ export const en: Dict = {
     cta: 'Write to us',
     subject: 'DEVA pilot request',
     emailLabel: 'Or email',
+    privacy: 'How we handle the data of people who write to us',
   },
   footer: {
     rights: 'All rights reserved.',
     status: 'DEVA is a project in the process of being incorporated.',
     tagline: 'Extracted data. Verified data.',
+    privacy: 'Privacy notice',
+  },
+  privacy: {
+    metaTitle: 'Privacy notice · DEVA',
+    metaDescription: 'Which personal data the DEVA website processes, why, for how long, and what your rights are.',
+    kicker: 'Privacy',
+    title: 'Privacy notice',
+    updated: 'Updated on 22 December 2026',
+    intro: 'This website presents DEVA, a project in the process of being incorporated. It has no forms to fill in, uses no cookies and collects no visit statistics. We process personal data only if you write to us.',
+    sections: [
+      { title: 'Who processes the data', body: ['DEVA is a project in the process of being incorporated. Until then, the data is processed by its three promoters as joint controllers: Gabriele Vianello, Luca Marcianesi and Rania Zouaghi.', 'For any request: deva.q160@gmail.com'] },
+      { title: 'Which data and why', body: ['If you write to us, we receive your email address and whatever you include in the message, such as your name, organisation and contact details. We use it only to reply and to arrange a possible pilot.', 'The legal basis is our legitimate interest in replying to people who contact us or, if you request a pilot for yourself, taking pre-contractual steps (Article 6(1)(f) and (b) GDPR). Writing to us is optional, but without contact details we cannot reply.', 'Please do not email us documents containing other people’s data. Before trying DEVA on real documents we will agree on suitable arrangements.'] },
+      { title: 'Who else receives it', body: ['Our mailbox is provided by Google. The website is hosted on GitHub Pages, which logs visitors’ IP addresses for security purposes: we do not receive those logs.', 'Both services may process data outside the European Union, with the safeguards described in their own privacy notices. We do not sell data or use it for marketing mailings.'] },
+      { title: 'For how long', body: ['We keep messages for as long as needed to handle the request, and no longer than 12 months after the last contact, unless the law requires it or we start working together.'] },
+      { title: 'What stays in your browser', body: ['If you switch between light and dark mode, your choice is saved in your browser so it is there on your next visit. It is not sent to us.'] },
+      { title: 'Your rights', body: ['You can ask us to access, correct, delete or restrict the use of your data, or to receive a copy, and you can object to its processing. Just write to deva.q160@gmail.com', 'If you believe your data is not being handled properly, you can lodge a complaint with the Italian data protection authority (garanteprivacy.it).', 'We do not make automated decisions based on the data of people who write to us.'] },
+    ],
   },
 };

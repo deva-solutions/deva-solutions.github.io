@@ -25,27 +25,27 @@ const { items, variant, label } = Astro.props;
   .value { order: -1; font-weight: 400; letter-spacing: -0.02em; line-height: 1.1; }
 
   .glass {
-    border: 1px solid rgba(255, 255, 255, 0.2);
-    background: rgba(11, 18, 24, 0.38);
+    border: 1px solid rgba(var(--fg-rgb), 0.2);
+    background: var(--glass);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
   }
   .glass .metric { padding: 18px 26px; }
-  .glass .metric + .metric { border-left: 1px solid rgba(255, 255, 255, 0.15); }
+  .glass .metric + .metric { border-left: 1px solid rgba(var(--fg-rgb), 0.15); }
   .glass .value { font-size: 30px; }
   .glass .label { color: var(--tq-xl); margin-top: 6px; }
 
   .full { border-top: 1px solid var(--line); }
   .full .metric { padding: 36px 32px 0 0; }
   .full .metric + .metric { padding-left: 32px; border-left: 1px solid var(--line); }
-  .full .value { font-size: clamp(44px, 6vw, 72px); font-weight: 300; color: #fff; }
+  .full .value { font-size: clamp(44px, 6vw, 72px); font-weight: 300; color: var(--strong); }
   .full .metric:first-child .value { color: var(--tq-l); }
   .full .label { color: var(--tq-xl); margin-top: 10px; }
   .full .note { color: var(--muted); font-size: 14px; margin-top: 14px; max-width: 30ch; }
 
   @media (max-width: 720px) {
     .metrics { grid-template-columns: 1fr; }
-    .glass .metric + .metric { border-left: 0; border-top: 1px solid rgba(255, 255, 255, 0.15); }
+    .glass .metric + .metric { border-left: 0; border-top: 1px solid rgba(var(--fg-rgb), 0.15); }
     .glass .metric { padding: 14px 20px; flex-direction: row; align-items: baseline; justify-content: space-between; gap: 16px; }
     .glass .metric .value { order: 0; font-size: 24px; }
     .glass .label { margin-top: 0; order: 1; }

@@ -1,12 +1,14 @@
 ---
 import '../styles/global.css';
-import { getDict, LANGS, path, type Lang } from '../i18n';
+import { getDict, LANGS, pagePath, type Lang, type Page } from '../i18n';
 
-interface Props { lang: Lang }
-const { lang } = Astro.props;
+interface Props { lang: Lang; page?: Page }
+const { lang, page } = Astro.props;
 const t = getDict(lang);
+const title = page ? t[page].metaTitle : t.meta.title;
+const description = page ? t[page].metaDescription : t.meta.description;
 const site = Astro.site!.origin;
-const abs = (l: Lang) => `${site}${path(l)}`;
+const abs = (l: Lang) => `${site}${pagePath(l, page)}`;
 const ogImage = `${site}/og.png`;
 ---
 <!doctype html>
@@ -14,8 +16,8 @@ const ogImage = `${site}/og.png`;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{t.meta.title}</title>
-    <meta name="description" content={t.meta.description} />
+    <title>{title}</title>
+    <meta name="description" content={description} />
     <meta name="theme-color" content="#0b1218" />
     <link rel="canonical" href={abs(lang)} />
     {LANGS.map((l) => <link rel="alternate" hreflang={l} href={abs(l)} />)}
@@ -24,8 +26,8 @@ const ogImage = `${site}/og.png`;
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="DEVA" />
-    <meta property="og:title" content={t.meta.title} />
-    <meta property="og:description" content={t.meta.description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
     <meta property="og:url" content={abs(lang)} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1200" />
@@ -33,7 +35,15 @@ const ogImage = `${site}/og.png`;
     <meta property="og:locale" content={t.meta.ogLocale} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#ffffff';
+        }
+      } catch {}
+    </script>
   </head>
   <body>
     <slot />
